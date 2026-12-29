@@ -446,7 +446,7 @@
   <script>
     const DEFAULT_SB_URL = 'https://qgavfnyydankrrstpzor.supabase.co';
     const DEFAULT_SB_KEY = 'sb_publishable_r1yAtNgsDF5i9AqeaQzGuQ_X5nQGR2v';
-    const ROUTINE_VERSION = '2026-12-29-v2';
+    const ROUTINE_VERSION = '2026-12-29-v3';
 
     const DAYS = [
       { id: 0, short: 'Dom', name: 'Domingo', focus: 'Piernas y glúteos' },
@@ -457,58 +457,66 @@
       { id: 5, short: 'Vie', name: 'Viernes', focus: 'Cuerpo completo + cardio' },
       { id: 6, short: 'Sáb', name: 'Sábado', focus: 'Descanso de pesas y caminata larga con Pierre' },
     ];
-
     const DEFAULT_ROUTINES = {
-      0: [
-        { name: 'Prensa', sets: 3, reps: '10-12', rest: 90 },
-        { name: 'Curl femoral', sets: 3, reps: '12', rest: 90 },
-        { name: 'Extensión de cuádriceps', sets: 3, reps: '12-15', rest: 60 },
-        { name: 'Pantorrillas en máquina', sets: 3, reps: '15', rest: 60 },
-        { name: 'Puente de glúteos', sets: 3, reps: '12', rest: 60 },
-        { name: 'Abductores / aductores en máquina', sets: 2, reps: '15', rest: 60 },
-      ],
-      1: [
-        { name: 'Press de pecho', sets: 3, reps: '10-12', rest: 90 },
-        { name: 'Aperturas (polea o mancuerna)', sets: 3, reps: '12-15', rest: 60 },
-        { name: 'Press de hombro', sets: 3, reps: '10-12', rest: 90 },
-        { name: 'Elevaciones laterales', sets: 3, reps: '15', rest: 60 },
-        { name: 'Face pull', sets: 3, reps: '15', rest: 60 },
-        { name: 'Tríceps con cuerda', sets: 3, reps: '12-15', rest: 60 },
-      ],
-      2: [
-        { name: 'Crunch / kneeling cable crunch', sets: 3, reps: '15', rest: 45 },
-        { name: 'Dead bug', sets: 3, reps: '10/lado', rest: 45 },
-        { name: 'Bird dog', sets: 3, reps: '10/lado', rest: 45 },
-        { name: 'Plancha / antirotación', sets: 3, reps: '30-45 s', rest: 45 },
-        { name: 'Bloque principal de cardio', sets: 1, reps: '20-30 min', rest: 0 },
-        { name: 'Movilidad torácica', sets: 1, reps: '5-10 min', rest: 0 },
-      ],
-      3: [
-        { name: 'Jalón al pecho', sets: 3, reps: '10-12', rest: 90 },
-        { name: 'Remo sentado', sets: 3, reps: '10-12', rest: 90 },
-        { name: 'Remo en máquina / polea alta', sets: 3, reps: '12', rest: 60 },
-        { name: 'Curl de bíceps', sets: 3, reps: '12', rest: 60 },
-        { name: 'Curl martillo', sets: 3, reps: '12', rest: 60 },
-        { name: 'Antebrazo', sets: 2, reps: '15', rest: 45 },
-      ],
-      4: [
-        { name: 'Sentadilla goblet / hack o prensa ligera', sets: 3, reps: '10-12', rest: 90 },
-        { name: 'Peso muerto rumano o curl femoral', sets: 3, reps: '10-12', rest: 90 },
-        { name: 'Aductores / abductores', sets: 2, reps: '15', rest: 60 },
-        { name: 'Empuje/jalón compuesto en máquina', sets: 3, reps: '10', rest: 90 },
-        { name: 'Carry ligero / estabilidad', sets: 2, reps: '30 s', rest: 60 },
-      ],
-      5: [
-        { name: 'Variantes de pecho y espalda (poleas/máquinas)', sets: 3, reps: '12', rest: 90 },
-        { name: 'Variantes de hombro y brazo (mancuernas)', sets: 3, reps: '12-15', rest: 60 },
-        { name: 'Estabilidad funcional', sets: 3, reps: '10', rest: 60 },
-        { name: 'Remate de cardio', sets: 1, reps: '10-15 min', rest: 0 },
-      ],
-      6: [
-        { name: 'Caminata larga con Pierre y recuperación', sets: 1, reps: 'Libre', rest: 0 },
-        { name: 'Core o antebrazo ligero (opcional)', sets: 1, reps: 'Suave', rest: 0 },
-      ]
-    };
+  0: [
+    { name: 'Prensa', sets: 3, reps: '10-12', rest: 90 },
+    { name: 'Curl femoral', sets: 3, reps: '12', rest: 90 },
+    { name: 'Extensión de cuádriceps', sets: 3, reps: '12-15', rest: 60 },
+    { name: 'Pantorrillas en máquina', sets: 3, reps: '15', rest: 60 },
+    { name: 'Puente de glúteos', sets: 3, reps: '12', rest: 60 },
+    { name: 'Abductores / aductores en máquina', sets: 2, reps: '15', rest: 60 },
+    { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
+  ],
+  1: [
+    { name: 'Press de pecho', sets: 3, reps: '10-12', rest: 90 },
+    { name: 'Aperturas (polea o mancuerna)', sets: 3, reps: '12-15', rest: 60 },
+    { name: 'Press de hombro', sets: 3, reps: '10-12', rest: 90 },
+    { name: 'Elevaciones laterales', sets: 3, reps: '15', rest: 60 },
+    { name: 'Face pull', sets: 3, reps: '15', rest: 60 },
+    { name: 'Tríceps con cuerda', sets: 3, reps: '12-15', rest: 60 },
+    { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
+  ],
+  2: [
+    { name: 'Crunch / kneeling cable crunch', sets: 3, reps: '15', rest: 45 },
+    { name: 'Dead bug', sets: 3, reps: '10/lado', rest: 45 },
+    { name: 'Bird dog', sets: 3, reps: '10/lado', rest: 45 },
+    { name: 'Plancha / antirotación', sets: 3, reps: '30-45 s', rest: 45 },
+    { name: 'Bloque principal de cardio', sets: 1, reps: '20-30 min', rest: 0 },
+    { name: 'Movilidad torácica', sets: 1, reps: '5-10 min', rest: 0 },
+    { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
+  ],
+  3: [
+    { name: 'Jalón al pecho', sets: 3, reps: '10-12', rest: 90 },
+    { name: 'Remo sentado', sets: 3, reps: '10-12', rest: 90 },
+    { name: 'Remo en máquina / polea alta', sets: 3, reps: '12', rest: 60 },
+    { name: 'Curl de bíceps', sets: 3, reps: '12', rest: 60 },
+    { name: 'Curl martillo', sets: 3, reps: '12', rest: 60 },
+    { name: 'Antebrazo', sets: 2, reps: '15', rest: 45 },
+    { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
+  ],
+  4: [
+    { name: 'Sentadilla goblet / hack o prensa ligera', sets: 3, reps: '10-12', rest: 90 },
+    { name: 'Peso muerto rumano o curl femoral', sets: 3, reps: '10-12', rest: 90 },
+    { name: 'Aductores / abductores', sets: 2, reps: '15', rest: 60 },
+    { name: 'Empuje/jalón compuesto en máquina', sets: 3, reps: '10', rest: 90 },
+    { name: 'Carry ligero / estabilidad', sets: 2, reps: '30 s', rest: 60 },
+    { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
+  ],
+  5: [
+    { name: 'Variantes de pecho y espalda (poleas/máquinas)', sets: 3, reps: '12', rest: 90 },
+    { name: 'Variantes de hombro y brazo (mancuernas)', sets: 3, reps: '12-15', rest: 60 },
+    { name: 'Estabilidad funcional', sets: 3, reps: '10', rest: 60 },
+    { name: 'Remate de cardio', sets: 1, reps: '10-15 min', rest: 0 },
+    { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
+  ],
+  6: [
+    { name: 'Caminata larga con Pierre y recuperación', sets: 1, reps: 'Libre', rest: 0 },
+    { name: 'Core o antebrazo ligero (opcional)', sets: 1, reps: 'Suave', rest: 0 },
+    { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
+  ]
+};
+
+   
 
     if (localStorage.getItem('rf_routine_version') !== ROUTINE_VERSION) {
       localStorage.setItem('rf_routines', JSON.stringify(DEFAULT_ROUTINES));
