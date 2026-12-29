@@ -69,11 +69,8 @@
 
     <!-- ==================== TAB 1: HOY ==================== -->
     <section id="tab-hoy" class="space-y-4">
-      
-      <!-- Selector de días -->
       <div class="flex gap-1.5 overflow-x-auto hide-scrollbar pb-1" id="daySelector"></div>
 
-      <!-- Barra de Racha / Resumen Rápido -->
       <div class="glass-card rounded-2xl p-3 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-[#ED6D0E]/15 text-[#ED6D0E] flex items-center justify-center">
@@ -121,7 +118,6 @@
 
       <!-- AGUA Y SUEÑO -->
       <div class="grid grid-cols-2 gap-3">
-        <!-- Agua -->
         <div class="glass-card rounded-2xl p-3.5">
           <div class="flex items-center justify-between mb-1">
             <span class="text-xs font-bold text-white flex items-center gap-1.5">
@@ -140,7 +136,6 @@
           </div>
         </div>
 
-        <!-- Sueño -->
         <div class="glass-card rounded-2xl p-3.5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-1">
@@ -157,7 +152,7 @@
         </div>
       </div>
 
-      <!-- TARJETA DE EJERCICIO ACTIVO (PASO A PASO) -->
+      <!-- TARJETA DE EJERCICIO ACTIVO -->
       <div class="glass-card rounded-2xl p-4 space-y-4">
         <div class="flex items-start justify-between">
           <div>
@@ -171,13 +166,11 @@
           </div>
         </div>
 
-        <!-- Referencia anterior -->
         <div class="flex items-center justify-between text-xs bg-neutral-900/90 border border-neutral-800 rounded-xl px-3 py-2">
           <span class="text-neutral-400 flex items-center gap-1.5"><i data-lucide="history" class="w-3.5 h-3.5"></i> Último registro:</span>
           <span id="lastRecordText" class="font-bold text-[#ED6D0E]">Sin registro previo</span>
         </div>
 
-        <!-- Selector de carga dual lb / kg -->
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs text-neutral-400 font-semibold">Carga seleccionada</span>
@@ -194,10 +187,8 @@
           </div>
         </div>
 
-        <!-- Series y descanso -->
         <div id="setsListContainer" class="space-y-2 pt-1"></div>
 
-        <!-- Temporizador de descanso -->
         <div class="flex items-center justify-between bg-neutral-900/80 border border-neutral-800 rounded-xl px-3 py-2.5">
           <div class="flex items-center gap-2">
             <i data-lucide="timer" class="w-4 h-4 text-[#ED6D0E]"></i>
@@ -210,7 +201,6 @@
           </div>
         </div>
 
-        <!-- Navegación entre ejercicios -->
         <div class="flex gap-2 pt-1">
           <button onclick="prevExercise()" class="px-4 py-3 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300 font-bold text-sm active:scale-95">←</button>
           <button onclick="nextExercise()" class="flex-1 py-3 rounded-xl bg-[#9FF527] text-black font-extrabold text-sm flex items-center justify-center gap-2 active:scale-95 shadow-lg shadow-[#9FF527]/15">
@@ -257,7 +247,6 @@
 
     <!-- ==================== TAB 2: SALUD & HÁBITOS ==================== -->
     <section id="tab-salud" class="hidden space-y-4">
-      <!-- Biometría -->
       <div class="glass-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -295,7 +284,6 @@
         <div id="bpBadge" class="hidden text-xs font-bold px-3 py-2 rounded-xl"></div>
       </div>
 
-      <!-- Alimentación y Hábitos -->
       <div class="glass-card rounded-2xl p-4 space-y-3">
         <h3 class="font-bold text-sm text-white">Alimentación y Victorias Diarias</h3>
         <div class="space-y-2" id="habitsList">
@@ -322,7 +310,6 @@
         </div>
       </div>
 
-      <!-- Corte Semanal Smartwatch -->
       <div class="glass-card rounded-2xl p-4 space-y-3 border-t-2 border-t-[#ED6D0E]">
         <div>
           <h3 class="font-bold text-sm text-white flex items-center gap-2">
@@ -366,7 +353,6 @@
 
     <!-- ==================== TAB 4: PROGRESO E HISTORIAL ==================== -->
     <section id="tab-progreso" class="hidden space-y-4">
-      <!-- Gráfica de evolución de peso -->
       <div class="glass-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="font-bold text-sm text-white">Evolución de Peso (Meta: 72–73 kg)</h3>
@@ -377,7 +363,6 @@
         </div>
       </div>
 
-      <!-- Gráfica de actividad semanal -->
       <div class="glass-card rounded-2xl p-4 space-y-3">
         <h3 class="font-bold text-sm text-white">Actividad Semanal (Gym + Pierre)</h3>
         <div class="h-44">
@@ -385,7 +370,6 @@
         </div>
       </div>
 
-      <!-- Respaldo JSON -->
       <div class="glass-card rounded-2xl p-4 space-y-2.5">
         <h3 class="font-bold text-sm text-white">Respaldo y Datos</h3>
         <div class="grid grid-cols-2 gap-2">
@@ -399,7 +383,6 @@
         </div>
       </div>
 
-      <!-- Lista de historial -->
       <div class="glass-card rounded-2xl p-4 space-y-3">
         <h3 class="font-bold text-sm text-white">Historial Reciente</h3>
         <div id="historyListContainer" class="space-y-2"></div>
@@ -437,15 +420,15 @@
         <h3 class="font-extrabold text-base text-white">Conexión a Supabase</h3>
         <button onclick="closeSettingsModal()" class="text-neutral-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <p class="text-xs text-neutral-400">Opcional: si pegas tu URL y Anon Key, la app sincronizará con tu nube. Sin ellas, funciona 100% en tu dispositivo.</p>
+      <p class="text-xs text-neutral-400">Sincroniza con <code>public.gym_health_logs</code>. Si borras campos, funciona en modo local.</p>
       <div class="space-y-3">
         <div>
           <label class="text-[11px] text-neutral-400 font-semibold">Supabase URL</label>
           <input id="sbUrl" type="text" placeholder="https://xyz.supabase.co" class="w-full mt-1 bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white focus:border-[#9FF527] focus:outline-none" />
         </div>
         <div>
-          <label class="text-[11px] text-neutral-400 font-semibold">Supabase Anon Key</label>
-          <input id="sbKey" type="password" placeholder="eyJ..." class="w-full mt-1 bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white focus:border-[#9FF527] focus:outline-none" />
+          <label class="text-[11px] text-neutral-400 font-semibold">Supabase Publishable / Anon Key</label>
+          <input id="sbKey" type="password" placeholder="sb_publishable_..." class="w-full mt-1 bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-xs text-white focus:border-[#9FF527] focus:outline-none" />
         </div>
       </div>
       <div class="flex gap-2">
@@ -459,6 +442,9 @@
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#9FF527] text-black font-extrabold text-xs px-4 py-2 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
   <script>
+    const DEFAULT_SB_URL = 'https://qgavfnyydankrrstpzor.supabase.co';
+    const DEFAULT_SB_KEY = 'sb_publishable_r1yAtNgsDF5i9AqeaQzGuQ_X5nQGR2v';
+
     const DAYS = [
       { id: 0, short: 'Dom', name: 'Domingo', focus: 'Hombros, brazos y antebrazo' },
       { id: 1, short: 'Lun', name: 'Lunes', focus: 'Pierna y core' },
@@ -553,26 +539,143 @@
     let activityChartInstance = null;
     let supabaseClient = null;
 
-    function showToast(msg) {
+    function getTodayDateStr() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function showToast(msg, isError = false) {
       const t = document.getElementById('toast');
       t.textContent = msg;
+      t.className = `fixed top-16 left-1/2 -translate-x-1/2 z-50 font-extrabold text-xs px-4 py-2 rounded-full shadow-xl transition-opacity duration-300 ${isError ? 'bg-[#ED6D0E] text-white' : 'bg-[#9FF527] text-black'}`;
       t.classList.remove('opacity-0');
-      setTimeout(() => t.classList.add('opacity-0'), 2200);
+      setTimeout(() => t.classList.add('opacity-0'), 2500);
+    }
+
+    function setSyncBadge(mode) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncLabel');
+      if (mode === 'cloud') {
+        dot.className = 'w-2 h-2 rounded-full bg-[#9FF527]';
+        label.textContent = 'Nube';
+      } else if (mode === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-red-500';
+        label.textContent = 'Error Sync';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-[#ED6D0E]';
+        label.textContent = 'Local';
+      }
     }
 
     function initSupabase() {
-      const url = localStorage.getItem('rf_sb_url');
-      const key = localStorage.getItem('rf_sb_key');
+      const url = (localStorage.getItem('rf_sb_url') || DEFAULT_SB_URL).trim();
+      const key = (localStorage.getItem('rf_sb_key') || DEFAULT_SB_KEY).trim();
       if (url && key && window.supabase) {
         supabaseClient = window.supabase.createClient(url, key);
-        document.getElementById('syncDot').className = 'w-2 h-2 rounded-full bg-[#9FF527]';
-        document.getElementById('syncLabel').textContent = 'Nube';
+        setSyncBadge('cloud');
+      } else {
+        supabaseClient = null;
+        setSyncBadge('local');
+      }
+    }
+
+    function buildSupabaseRow(exercisesPayload = null) {
+      const h = state.health;
+      const done = Object.values(state.checklist).filter(Boolean).length;
+      const pct = Math.round((done / CHECKLIST_ITEMS.length) * 100);
+      const list = state.routines[state.selectedDay] || [];
+      const currentExercises = exercisesPayload || list.map(ex => state.todayLogs[getExKey(ex.name)] || { name: ex.name, weight: 0, unit: state.unit, sets: [] });
+
+      return {
+        log_date: getTodayDateStr(),
+        agua_litros: Number(h.waterL || 0),
+        sleep_hours: h.sleepHours !== '' && h.sleepHours !== undefined ? Number(h.sleepHours) : null,
+        caminata_pierre_done: !!h.pierreDone,
+        caminata_pierre_min: h.pierreMin !== '' && h.pierreMin !== undefined ? Number(h.pierreMin) : null,
+        caminata_pierre_km: h.pierreKm !== '' && h.pierreKm !== undefined ? Number(h.pierreKm) : null,
+        bio_weight: h.bioWeight !== '' && h.bioWeight !== undefined ? Number(h.bioWeight) : null,
+        bio_waist: h.bioWaist !== '' && h.bioWaist !== undefined ? Number(h.bioWaist) : null,
+        bp_sys: h.bpSys !== '' && h.bpSys !== undefined ? Number(h.bpSys) : null,
+        bp_dia: h.bpDia !== '' && h.bpDia !== undefined ? Number(h.bpDia) : null,
+        bp_pulse: h.bpPulse !== '' && h.bpPulse !== undefined ? Number(h.bpPulse) : null,
+        habits_json: {
+          fasting: !!h.habitFasting,
+          veggies: !!h.habitVeggies,
+          protein: !!h.habitProtein,
+          noSoda: !!h.habitNoSoda,
+          noBread: !!h.habitNoBread,
+        },
+        smartwatch_json: state.smartwatch || {},
+        exercises_json: currentExercises,
+        compliance_pct: pct,
+        updated_at: new Date().toISOString(),
+      };
+    }
+
+    async function syncToSupabase(exercisesPayload = null, notify = false) {
+      if (!supabaseClient) return;
+      try {
+        const row = buildSupabaseRow(exercisesPayload);
+        const { error } = await supabaseClient
+          .from('gym_health_logs')
+          .upsert(row, { onConflict: 'log_date' });
+        if (error) {
+          console.error('[Supabase sync error]', error);
+          setSyncBadge('error');
+          if (notify) showToast('Error nube: ' + error.message, true);
+          return;
+        }
+        setSyncBadge('cloud');
+        if (notify) showToast('Sincronizado en Supabase');
+      } catch (err) {
+        console.error('[Supabase exception]', err);
+        setSyncBadge('error');
+        if (notify) showToast('Fallo de red con Supabase', true);
+      }
+    }
+
+    async function loadFromSupabase() {
+      if (!supabaseClient) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from('gym_health_logs')
+          .select('*')
+          .eq('log_date', getTodayDateStr())
+          .maybeSingle();
+
+        if (error || !data) return;
+
+        state.health = {
+          ...state.health,
+          waterL: data.agua_litros ?? state.health.waterL,
+          sleepHours: data.sleep_hours ?? state.health.sleepHours,
+          pierreDone: data.caminata_pierre_done ?? state.health.pierreDone,
+          pierreMin: data.caminata_pierre_min ?? state.health.pierreMin,
+          pierreKm: data.caminata_pierre_km ?? state.health.pierreKm,
+          bioWeight: data.bio_weight ?? state.health.bioWeight,
+          bioWaist: data.bio_waist ?? state.health.bioWaist,
+          bpSys: data.bp_sys ?? state.health.bpSys,
+          bpDia: data.bp_dia ?? state.health.bpDia,
+          bpPulse: data.bp_pulse ?? state.health.bpPulse,
+          habitFasting: data.habits_json?.fasting ?? state.health.habitFasting,
+          habitVeggies: data.habits_json?.veggies ?? state.health.habitVeggies,
+          habitProtein: data.habits_json?.protein ?? state.health.habitProtein,
+          habitNoSoda: data.habits_json?.noSoda ?? state.health.habitNoSoda,
+          habitNoBread: data.habits_json?.noBread ?? state.health.habitNoBread,
+        };
+        if (data.smartwatch_json && Object.keys(data.smartwatch_json).length > 0) {
+          state.smartwatch = { ...state.smartwatch, ...data.smartwatch_json };
+        }
+        localStorage.setItem('rf_health', JSON.stringify(state.health));
+        localStorage.setItem('rf_smartwatch', JSON.stringify(state.smartwatch));
+        renderHealthUI();
+      } catch (err) {
+        console.error('[Supabase load error]', err);
       }
     }
 
     function openSettingsModal() {
-      document.getElementById('sbUrl').value = localStorage.getItem('rf_sb_url') || '';
-      document.getElementById('sbKey').value = localStorage.getItem('rf_sb_key') || '';
+      document.getElementById('sbUrl').value = localStorage.getItem('rf_sb_url') || DEFAULT_SB_URL;
+      document.getElementById('sbKey').value = localStorage.getItem('rf_sb_key') || DEFAULT_SB_KEY;
       document.getElementById('settingsModal').classList.remove('hidden');
     }
 
@@ -580,12 +683,12 @@
       document.getElementById('settingsModal').classList.add('hidden');
     }
 
-    function saveSupabaseConfig() {
+    async function saveSupabaseConfig() {
       localStorage.setItem('rf_sb_url', document.getElementById('sbUrl').value.trim());
       localStorage.setItem('rf_sb_key', document.getElementById('sbKey').value.trim());
       initSupabase();
       closeSettingsModal();
-      showToast('Configuración guardada');
+      await syncToSupabase(null, true);
     }
 
     function switchTab(tab) {
@@ -662,7 +765,6 @@
       renderSetsList(ex, log);
       resetTimer(ex.rest || 90);
 
-      // Last record lookup
       let lastRec = 'Sin registro previo';
       for (let i = state.history.length - 1; i >= 0; i--) {
         const found = (state.history[i].exercises || []).find(e => e.name === ex.name && e.weight > 0);
@@ -803,6 +905,7 @@
       state.checklist[id] = !state.checklist[id];
       localStorage.setItem('rf_checklist', JSON.stringify(state.checklist));
       renderChecklist();
+      syncToSupabase();
     }
 
     function renderSummary() {
@@ -851,6 +954,7 @@
       state.health.waterL = Math.max(0, +((state.health.waterL || 0) + amount).toFixed(2));
       localStorage.setItem('rf_health', JSON.stringify(state.health));
       renderHealthUI();
+      syncToSupabase();
     }
 
     function saveHealthField() {
@@ -871,6 +975,7 @@
       h.habitNoBread = document.getElementById('habitNoBread').checked;
       localStorage.setItem('rf_health', JSON.stringify(h));
       renderBpBadge();
+      syncToSupabase();
     }
 
     function renderBpBadge() {
@@ -927,10 +1032,11 @@
         minHr: document.getElementById('swMinHr').value
       };
       localStorage.setItem('rf_smartwatch', JSON.stringify(state.smartwatch));
+      syncToSupabase();
     }
 
-    function saveTodaySession() {
-      const todayStr = new Date().toISOString().split('T')[0];
+    async function saveTodaySession() {
+      const todayStr = getTodayDateStr();
       const list = state.routines[state.selectedDay] || [];
       const exercises = list.map(ex => state.todayLogs[getExKey(ex.name)] || { name: ex.name, weight: 0, unit: state.unit, sets: [] });
       const done = Object.values(state.checklist).filter(Boolean).length;
@@ -947,13 +1053,14 @@
       localStorage.setItem('rf_history', JSON.stringify(state.history));
       document.getElementById('streakCount').textContent = state.history.length + (state.history.length === 1 ? ' día' : ' días');
       showToast('¡Sesión guardada en historial!');
+      await syncToSupabase(exercises, true);
     }
 
-    function saveHealthToHistory() {
+    async function saveHealthToHistory() {
       saveHealthField();
       saveSmartwatch();
       if (state.health.bioWeight) {
-        const todayStr = new Date().toISOString().split('T')[0];
+        const todayStr = getTodayDateStr();
         const idx = state.weightHistory.findIndex(w => w.date === todayStr);
         const wVal = parseFloat(state.health.bioWeight);
         if (idx >= 0) state.weightHistory[idx].weight = wVal;
@@ -961,6 +1068,7 @@
         localStorage.setItem('rf_weight_history', JSON.stringify(state.weightHistory));
       }
       showToast('¡Salud y hábitos guardados!');
+      await syncToSupabase(null, true);
     }
 
     function renderWeeklyRoutine() {
@@ -1051,7 +1159,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `rafa_fitness_backup_${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `rafa_fitness_backup_${getTodayDateStr()}.json`;
       a.click();
       showToast('Respaldo JSON descargado');
     }
@@ -1072,7 +1180,7 @@
           renderSummary();
           showToast('Respaldo importado');
         } catch {
-          showToast('Archivo JSON inválido');
+          showToast('Archivo JSON inválido', true);
         }
       };
       reader.readAsText(file);
@@ -1087,6 +1195,7 @@
     renderSummary();
     document.getElementById('streakCount').textContent = state.history.length + (state.history.length === 1 ? ' día' : ' días');
     lucide.createIcons();
+    loadFromSupabase();
   </script>
 </body>
 </html>
