@@ -44,6 +44,53 @@
       -webkit-appearance: none;
       margin: 0;
     }
+
+    /* Cronómetro Yoga & Movilidad */
+    .rafa-timer {
+      --t-bg: #0b1324;
+      --t-border: #94a3b8;
+      --t-fg: #e7e2d8;
+      --t-accent: #06b6d4;
+      --t-neon: #9d4edd;
+      background: linear-gradient(160deg, var(--t-bg) 0%, #090e1a 100%);
+      border: 1.5px solid var(--t-border);
+      border-radius: 14px;
+      padding: 12px;
+      color: var(--t-fg);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .rafa-timer.timer-idle {
+      --t-border: #94a3b8;
+      --t-fg: #e7e2d8;
+    }
+    .rafa-timer.timer-running {
+      --t-border: #06b6d4;
+      --t-fg: #e7e2d8;
+      box-shadow: 0 0 0 1px rgba(157, 78, 221, 0.45), 0 8px 22px rgba(6, 182, 212, 0.14);
+    }
+    .rafa-timer.timer-warning {
+      --t-border: #fecb00;
+      --t-fg: #fecb00;
+      box-shadow: 0 0 0 1px rgba(254, 203, 0, 0.35);
+    }
+    .rafa-timer.timer-done {
+      --t-border: #22c55e;
+      --t-fg: #dcfce7;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35);
+    }
+    .rafa-timer.is-collapsed .rafa-timer-body {
+      display: none;
+    }
+    .rafa-timer-readout {
+      font-variant-numeric: tabular-nums;
+      color: var(--t-fg);
+    }
+    .rafa-timer-badge {
+      color: var(--t-accent);
+    }
+    .rafa-timer.timer-running .rafa-timer-badge {
+      color: var(--t-neon);
+    }
   </style>
 </head>
 <body class="pb-24 min-h-screen">
@@ -172,6 +219,41 @@
           <span class="text-neutral-400 flex items-center gap-1.5"><i data-lucide="history" class="w-3.5 h-3.5"></i> Último registro:</span>
           <span id="lastRecordText" class="font-bold text-[#ED6D0E]">Sin registro previo</span>
         </div>
+
+        <!-- CRONÓMETRO PARA YOGA Y MOVILIDAD (HABILITABLE EN CUALQUIER EJERCICIO) -->
+        <section id="yogaTimerCard" class="rafa-timer timer-idle is-collapsed" aria-label="Cronómetro de yoga y movilidad">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span id="yogaTimerBadge" class="rafa-timer-badge text-[10px] font-extrabold uppercase tracking-wider">Yoga y movilidad</span>
+              <p id="yogaTimerSavedText" class="text-[11px] text-neutral-400">Tiempo guardado: 0 s</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="yogaModeStopwatchBtn" onclick="setYogaTimerMode('stopwatch')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-[#06B6D4]/20 border border-[#06B6D4] text-[#E7E2D8]">Crono</button>
+              <button type="button" id="yogaModeCountdownBtn" onclick="setYogaTimerMode('countdown')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-neutral-900 border border-neutral-700 text-neutral-300">Cuenta</button>
+              <button type="button" id="yogaToggleCardBtn" onclick="toggleYogaTimerVisibility()" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-neutral-900 border border-neutral-700 text-neutral-200">Mostrar</button>
+            </div>
+          </div>
+
+          <div class="rafa-timer-body mt-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span id="yogaTimerDisplay" class="rafa-timer-readout text-3xl font-extrabold font-mono">00:00</span>
+              <span id="yogaTimerStatus" class="text-[11px] font-semibold text-neutral-300">Listo</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" onclick="setYogaPreset(30)" class="py-1.5 rounded-lg text-xs font-bold bg-neutral-900/90 border border-neutral-700 text-[#E7E2D8]">30 s</button>
+              <button type="button" onclick="setYogaPreset(45)" class="py-1.5 rounded-lg text-xs font-bold bg-neutral-900/90 border border-neutral-700 text-[#E7E2D8]">45 s</button>
+              <button type="button" onclick="setYogaPreset(60)" class="py-1.5 rounded-lg text-xs font-bold bg-[#06B6D4]/20 border border-[#06B6D4] text-[#E7E2D8]">60 s</button>
+              <button type="button" onclick="setYogaPreset(90)" class="py-1.5 rounded-lg text-xs font-bold bg-neutral-900/90 border border-neutral-700 text-[#E7E2D8]">90 s</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" id="yogaStartPauseBtn" onclick="toggleYogaTimer()" class="py-2 rounded-xl text-xs font-extrabold bg-[#06B6D4] text-black active:scale-95">Iniciar</button>
+              <button type="button" onclick="resetYogaTimer()" class="py-2 rounded-xl text-xs font-bold bg-neutral-900 border border-neutral-700 text-[#E7E2D8] active:scale-95">Reiniciar</button>
+              <button type="button" onclick="saveYogaTimer()" class="py-2 rounded-xl text-xs font-extrabold bg-[#22C55E] text-black active:scale-95">Guardar tiempo</button>
+            </div>
+          </div>
+        </section>
 
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
@@ -458,65 +540,63 @@
       { id: 6, short: 'Sáb', name: 'Sábado', focus: 'Descanso de pesas y caminata larga con Pierre' },
     ];
     const DEFAULT_ROUTINES = {
-  0: [
-    { name: 'Prensa', sets: 3, reps: '10-12', rest: 90 },
-    { name: 'Curl femoral', sets: 3, reps: '12', rest: 90 },
-    { name: 'Extensión de cuádriceps', sets: 3, reps: '12-15', rest: 60 },
-    { name: 'Pantorrillas en máquina', sets: 3, reps: '15', rest: 60 },
-    { name: 'Puente de glúteos', sets: 3, reps: '12', rest: 60 },
-    { name: 'Abductores / aductores en máquina', sets: 2, reps: '15', rest: 60 },
-    { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
-  ],
-  1: [
-    { name: 'Press de pecho', sets: 3, reps: '10-12', rest: 90 },
-    { name: 'Aperturas (polea o mancuerna)', sets: 3, reps: '12-15', rest: 60 },
-    { name: 'Press de hombro', sets: 3, reps: '10-12', rest: 90 },
-    { name: 'Elevaciones laterales', sets: 3, reps: '15', rest: 60 },
-    { name: 'Face pull', sets: 3, reps: '15', rest: 60 },
-    { name: 'Tríceps con cuerda', sets: 3, reps: '12-15', rest: 60 },
-    { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
-  ],
-  2: [
-    { name: 'Crunch / kneeling cable crunch', sets: 3, reps: '15', rest: 45 },
-    { name: 'Dead bug', sets: 3, reps: '10/lado', rest: 45 },
-    { name: 'Bird dog', sets: 3, reps: '10/lado', rest: 45 },
-    { name: 'Plancha / antirotación', sets: 3, reps: '30-45 s', rest: 45 },
-    { name: 'Bloque principal de cardio', sets: 1, reps: '20-30 min', rest: 0 },
-    { name: 'Movilidad torácica', sets: 1, reps: '5-10 min', rest: 0 },
-    { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
-  ],
-  3: [
-    { name: 'Jalón al pecho', sets: 3, reps: '10-12', rest: 90 },
-    { name: 'Remo sentado', sets: 3, reps: '10-12', rest: 90 },
-    { name: 'Remo en máquina / polea alta', sets: 3, reps: '12', rest: 60 },
-    { name: 'Curl de bíceps', sets: 3, reps: '12', rest: 60 },
-    { name: 'Curl martillo', sets: 3, reps: '12', rest: 60 },
-    { name: 'Antebrazo', sets: 2, reps: '15', rest: 45 },
-    { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
-  ],
-  4: [
-    { name: 'Sentadilla goblet / hack o prensa ligera', sets: 3, reps: '10-12', rest: 90 },
-    { name: 'Peso muerto rumano o curl femoral', sets: 3, reps: '10-12', rest: 90 },
-    { name: 'Aductores / abductores', sets: 2, reps: '15', rest: 60 },
-    { name: 'Empuje/jalón compuesto en máquina', sets: 3, reps: '10', rest: 90 },
-    { name: 'Carry ligero / estabilidad', sets: 2, reps: '30 s', rest: 60 },
-    { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
-  ],
-  5: [
-    { name: 'Variantes de pecho y espalda (poleas/máquinas)', sets: 3, reps: '12', rest: 90 },
-    { name: 'Variantes de hombro y brazo (mancuernas)', sets: 3, reps: '12-15', rest: 60 },
-    { name: 'Estabilidad funcional', sets: 3, reps: '10', rest: 60 },
-    { name: 'Remate de cardio', sets: 1, reps: '10-15 min', rest: 0 },
-    { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
-  ],
-  6: [
-    { name: 'Caminata larga con Pierre y recuperación', sets: 1, reps: 'Libre', rest: 0 },
-    { name: 'Core o antebrazo ligero (opcional)', sets: 1, reps: 'Suave', rest: 0 },
-    { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
-  ]
-};
-
-   
+      0: [
+        { name: 'Prensa', sets: 3, reps: '10-12', rest: 90 },
+        { name: 'Curl femoral', sets: 3, reps: '12', rest: 90 },
+        { name: 'Extensión de cuádriceps', sets: 3, reps: '12-15', rest: 60 },
+        { name: 'Pantorrillas en máquina', sets: 3, reps: '15', rest: 60 },
+        { name: 'Puente de glúteos', sets: 3, reps: '12', rest: 60 },
+        { name: 'Abductores / aductores en máquina', sets: 2, reps: '15', rest: 60 },
+        { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
+      ],
+      1: [
+        { name: 'Press de pecho', sets: 3, reps: '10-12', rest: 90 },
+        { name: 'Aperturas (polea o mancuerna)', sets: 3, reps: '12-15', rest: 60 },
+        { name: 'Press de hombro', sets: 3, reps: '10-12', rest: 90 },
+        { name: 'Elevaciones laterales', sets: 3, reps: '15', rest: 60 },
+        { name: 'Face pull', sets: 3, reps: '15', rest: 60 },
+        { name: 'Tríceps con cuerda', sets: 3, reps: '12-15', rest: 60 },
+        { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
+      ],
+      2: [
+        { name: 'Crunch / kneeling cable crunch', sets: 3, reps: '15', rest: 45 },
+        { name: 'Dead bug', sets: 3, reps: '10/lado', rest: 45 },
+        { name: 'Bird dog', sets: 3, reps: '10/lado', rest: 45 },
+        { name: 'Plancha / antirotación', sets: 3, reps: '30-45 s', rest: 45 },
+        { name: 'Bloque principal de cardio', sets: 1, reps: '20-30 min', rest: 0 },
+        { name: 'Movilidad torácica', sets: 1, reps: '5-10 min', rest: 0 },
+        { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
+      ],
+      3: [
+        { name: 'Jalón al pecho', sets: 3, reps: '10-12', rest: 90 },
+        { name: 'Remo sentado', sets: 3, reps: '10-12', rest: 90 },
+        { name: 'Remo en máquina / polea alta', sets: 3, reps: '12', rest: 60 },
+        { name: 'Curl de bíceps', sets: 3, reps: '12', rest: 60 },
+        { name: 'Curl martillo', sets: 3, reps: '12', rest: 60 },
+        { name: 'Antebrazo', sets: 2, reps: '15', rest: 45 },
+        { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
+      ],
+      4: [
+        { name: 'Sentadilla goblet / hack o prensa ligera', sets: 3, reps: '10-12', rest: 90 },
+        { name: 'Peso muerto rumano o curl femoral', sets: 3, reps: '10-12', rest: 90 },
+        { name: 'Aductores / abductores', sets: 2, reps: '15', rest: 60 },
+        { name: 'Empuje/jalón compuesto en máquina', sets: 3, reps: '10', rest: 90 },
+        { name: 'Carry ligero / estabilidad', sets: 2, 'reps': '30 s', rest: 60 },
+        { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
+      ],
+      5: [
+        { name: 'Variantes de pecho y espalda (poleas/máquinas)', sets: 3, reps: '12', rest: 90 },
+        { name: 'Variantes de hombro y brazo (mancuernas)', sets: 3, reps: '12-15', rest: 60 },
+        { name: 'Estabilidad funcional', sets: 3, reps: '10', rest: 60 },
+        { name: 'Remate de cardio', sets: 1, reps: '10-15 min', rest: 0 },
+        { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
+      ],
+      6: [
+        { name: 'Caminata larga con Pierre y recuperación', sets: 1, reps: 'Libre', rest: 0 },
+        { name: 'Core o antebrazo ligero (opcional)', sets: 1, reps: 'Suave', rest: 0 },
+        { name: 'Movilidad y yoga diaria', sets: 1, reps: '10 min', rest: 0 },
+      ]
+    };
 
     if (localStorage.getItem('rf_routine_version') !== ROUTINE_VERSION) {
       localStorage.setItem('rf_routines', JSON.stringify(DEFAULT_ROUTINES));
@@ -560,6 +640,20 @@
     let weightChartInstance = null;
     let activityChartInstance = null;
     let supabaseClient = null;
+
+    // Estado del cronómetro de yoga y movilidad (basado en Date.now())
+    let yogaTimer = {
+      mode: 'stopwatch',      // 'stopwatch' | 'countdown'
+      targetSec: 60,
+      running: false,
+      elapsedMs: 0,
+      lastStartMs: 0,
+      completed: false,
+      warned: false,
+      manualOverride: null,   // null | true | false
+      currentKey: null,
+      intervalId: null,
+    };
 
     function getTodayDateStr() {
       return new Date().toISOString().split('T')[0];
@@ -605,7 +699,7 @@
       const done = Object.values(state.checklist).filter(Boolean).length;
       const pct = Math.round((done / CHECKLIST_ITEMS.length) * 100);
       const list = state.routines[state.selectedDay] || [];
-      const currentExercises = exercisesPayload || list.map(ex => state.todayLogs[getExKey(ex.name)] || { name: ex.name, weight: 0, unit: state.unit, sets: [] });
+      const currentExercises = exercisesPayload || list.map(ex => state.todayLogs[getExKey(ex.name)] || { name: ex.name, weight: 0, unit: state.unit, sets: [], yogaSeconds: 0 });
 
       return {
         log_date: getTodayDateStr(),
@@ -765,10 +859,176 @@
           name: ex.name,
           weight: 0,
           unit: state.unit,
+          yogaSeconds: 0,
           sets: Array.from({ length: ex.sets }, (_, i) => ({ set: i + 1, reps: ex.reps, completed: false }))
         };
+      } else if (typeof state.todayLogs[key].yogaSeconds !== 'number') {
+        state.todayLogs[key].yogaSeconds = 0;
       }
       return state.todayLogs[key];
+    }
+
+    function isMobilityOrYogaExercise(name) {
+      const n = (name || '').toLowerCase();
+      return n.includes('yoga') || n.includes('movilidad') || n.includes('estiramiento');
+    }
+
+    function getYogaElapsedMs() {
+      if (!yogaTimer.running) return yogaTimer.elapsedMs;
+      return yogaTimer.elapsedMs + (Date.now() - yogaTimer.lastStartMs);
+    }
+
+    function stopYogaLoop() {
+      if (yogaTimer.intervalId) {
+        clearInterval(yogaTimer.intervalId);
+        yogaTimer.intervalId = null;
+      }
+    }
+
+    function startYogaLoop() {
+      stopYogaLoop();
+      yogaTimer.intervalId = setInterval(renderYogaTimer, 250);
+    }
+
+    function syncYogaTimerToExercise(ex, log) {
+      const key = getExKey(ex.name);
+      if (yogaTimer.currentKey !== key) {
+        yogaTimer.currentKey = key;
+        yogaTimer.running = false;
+        yogaTimer.elapsedMs = 0;
+        yogaTimer.completed = false;
+        yogaTimer.warned = false;
+        yogaTimer.manualOverride = null;
+        stopYogaLoop();
+      }
+
+      const card = document.getElementById('yogaTimerCard');
+      const badge = document.getElementById('yogaTimerBadge');
+      const isMobility = isMobilityOrYogaExercise(ex.name);
+      badge.textContent = isMobility ? 'Yoga y movilidad' : 'Cronómetro opcional';
+
+      const expanded = yogaTimer.manualOverride !== null ? yogaTimer.manualOverride : isMobility;
+      card.classList.toggle('is-collapsed', !expanded);
+      document.getElementById('yogaToggleCardBtn').textContent = expanded ? 'Ocultar' : 'Mostrar';
+      document.getElementById('yogaTimerSavedText').textContent = `Tiempo guardado: ${log.yogaSeconds || 0} s`;
+      renderYogaTimer();
+    }
+
+    function toggleYogaTimerVisibility() {
+      const card = document.getElementById('yogaTimerCard');
+      const willExpand = card.classList.contains('is-collapsed');
+      yogaTimer.manualOverride = willExpand;
+      card.classList.toggle('is-collapsed', !willExpand);
+      document.getElementById('yogaToggleCardBtn').textContent = willExpand ? 'Ocultar' : 'Mostrar';
+    }
+
+    function setYogaTimerMode(mode) {
+      yogaTimer.mode = mode;
+      document.getElementById('yogaModeStopwatchBtn').className = mode === 'stopwatch'
+        ? 'px-2 py-1 rounded-lg text-[11px] font-bold bg-[#06B6D4]/20 border border-[#06B6D4] text-[#E7E2D8]'
+        : 'px-2 py-1 rounded-lg text-[11px] font-bold bg-neutral-900 border border-neutral-700 text-neutral-300';
+      document.getElementById('yogaModeCountdownBtn').className = mode === 'countdown'
+        ? 'px-2 py-1 rounded-lg text-[11px] font-bold bg-[#06B6D4]/20 border border-[#06B6D4] text-[#E7E2D8]'
+        : 'px-2 py-1 rounded-lg text-[11px] font-bold bg-neutral-900 border border-neutral-700 text-neutral-300';
+      resetYogaTimer();
+    }
+
+    function setYogaPreset(sec) {
+      yogaTimer.targetSec = sec;
+      setYogaTimerMode('countdown');
+    }
+
+    function toggleYogaTimer() {
+      if (!yogaTimer.running) {
+        yogaTimer.completed = false;
+        yogaTimer.warned = false;
+        yogaTimer.lastStartMs = Date.now();
+        yogaTimer.running = true;
+        startYogaLoop();
+      } else {
+        yogaTimer.elapsedMs = getYogaElapsedMs();
+        yogaTimer.running = false;
+        stopYogaLoop();
+      }
+      renderYogaTimer();
+    }
+
+    function resetYogaTimer() {
+      yogaTimer.running = false;
+      yogaTimer.elapsedMs = 0;
+      yogaTimer.completed = false;
+      yogaTimer.warned = false;
+      stopYogaLoop();
+      renderYogaTimer();
+    }
+
+    async function saveYogaTimer() {
+      const list = state.routines[state.selectedDay] || [];
+      const ex = list[state.activeExIdx];
+      if (!ex) return;
+      const log = ensureLogEntry(ex);
+
+      const sec = Math.max(1, Math.round(getYogaElapsedMs() / 1000));
+      log.yogaSeconds = (log.yogaSeconds || 0) + sec;
+      localStorage.setItem('rf_today_logs', JSON.stringify(state.todayLogs));
+
+      yogaTimer.running = false;
+      yogaTimer.elapsedMs = 0;
+      yogaTimer.completed = true;
+      yogaTimer.warned = false;
+      stopYogaLoop();
+
+      document.getElementById('yogaTimerSavedText').textContent = `Tiempo guardado: ${log.yogaSeconds} s`;
+      renderYogaTimer();
+      showToast(`Guardados +${sec} s en ${ex.name}`);
+      await syncToSupabase();
+    }
+
+    function renderYogaTimer() {
+      const card = document.getElementById('yogaTimerCard');
+      const display = document.getElementById('yogaTimerDisplay');
+      const status = document.getElementById('yogaTimerStatus');
+      const btn = document.getElementById('yogaStartPauseBtn');
+      if (!card || !display) return;
+
+      const elapsedSec = getYogaElapsedMs() / 1000;
+      let shownSec = elapsedSec;
+      let remaining = null;
+
+      if (yogaTimer.mode === 'countdown') {
+        remaining = Math.max(0, yogaTimer.targetSec - elapsedSec);
+        shownSec = remaining;
+        if (yogaTimer.running && remaining <= 0) {
+          yogaTimer.running = false;
+          yogaTimer.elapsedMs = yogaTimer.targetSec * 1000;
+          yogaTimer.completed = true;
+          stopYogaLoop();
+          try { navigator.vibrate?.([140, 80, 140]); } catch (_) {}
+          showToast('¡Tiempo de postura completado!');
+        }
+      }
+
+      display.textContent = formatTime(Math.floor(shownSec));
+      btn.textContent = yogaTimer.running ? 'Pausar' : 'Iniciar';
+
+      card.classList.remove('timer-idle', 'timer-running', 'timer-warning', 'timer-done');
+      if (yogaTimer.completed) {
+        card.classList.add('timer-done');
+        status.textContent = 'Guardado / listo';
+      } else if (yogaTimer.running && remaining !== null && remaining <= 10) {
+        card.classList.add('timer-warning');
+        status.textContent = 'Últimos segundos';
+        if (!yogaTimer.warned) {
+          yogaTimer.warned = true;
+          try { navigator.vibrate?.(90); } catch (_) {}
+        }
+      } else if (yogaTimer.running) {
+        card.classList.add('timer-running');
+        status.textContent = 'En curso';
+      } else {
+        card.classList.add('timer-idle');
+        status.textContent = yogaTimer.elapsedMs > 0 ? 'En pausa' : 'Listo';
+      }
     }
 
     function renderActiveExercise() {
@@ -786,6 +1046,7 @@
       updateDualWeightDisplay();
       renderSetsList(ex, log);
       resetTimer(ex.rest || 90);
+      syncYogaTimerToExercise(ex, log);
 
       let lastRec = 'Sin registro previo';
       for (let i = state.history.length - 1; i >= 0; i--) {
@@ -939,7 +1200,7 @@
         const log = state.todayLogs[getExKey(ex.name)];
         if (log) {
           const doneSets = log.sets.filter(s => s.completed).length;
-          if (doneSets > 0) completedEx++;
+          if (doneSets > 0 || (log.yogaSeconds || 0) > 0) completedEx++;
           totalSets += doneSets;
           totalReps += doneSets * (parseInt(ex.reps) || 10);
           if (log.weight > maxW) maxW = log.weight;
@@ -1060,7 +1321,7 @@
     async function saveTodaySession() {
       const todayStr = getTodayDateStr();
       const list = state.routines[state.selectedDay] || [];
-      const exercises = list.map(ex => state.todayLogs[getExKey(ex.name)] || { name: ex.name, weight: 0, unit: state.unit, sets: [] });
+      const exercises = list.map(ex => state.todayLogs[getExKey(ex.name)] || { name: ex.name, weight: 0, unit: state.unit, sets: [], yogaSeconds: 0 });
       const done = Object.values(state.checklist).filter(Boolean).length;
       const pct = Math.round((done / CHECKLIST_ITEMS.length) * 100);
 
@@ -1207,6 +1468,10 @@
       };
       reader.readAsText(file);
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && yogaTimer.running) renderYogaTimer();
+    });
 
     // INIT
     initSupabase();
